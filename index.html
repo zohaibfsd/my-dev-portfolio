@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zohaib Hussain</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom config for font and colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#111827', // Dark background
+                        'secondary-dark': '#1F2937', // Card background
+                        'accent': '#6366F1', // Indigo 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Set default font to Inter and smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom styles for better scrollbar in dark mode */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #6366F1; /* Accent color */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-primary-dark text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-primary-dark/95 backdrop-blur-sm shadow-lg">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-accent hover:text-indigo-400 transition-colors">
+                Zohaib Hussain
+            </a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-300 hover:text-accent transition-colors">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-accent transition-colors">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-accent transition-colors">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-accent transition-colors">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-secondary-dark transition-colors">
+                    <!-- Sun icon for dark mode (default) -->
+                    <svg id="sun-icon" class="w-6 h-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon icon (initially hidden) -->
+                    <svg id="moon-icon" class="w-6 h-6 text-indigo-300 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-secondary-dark transition-colors">
+                <svg class="w-6 h-6 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-secondary-dark/95">
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-accent">About</a>
+            <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-accent">Skills</a>
+            <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-accent">Projects</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-accent">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-8 text-center">
+            <div class="space-y-6">
+                <div class="relative inline-block">
+                    <!-- Placeholder Profile Image -->
+                    <img class="h-32 w-32 md:h-40 md:w-40 rounded-full object-cover border-4 border-accent shadow-2xl mx-auto"
+                        src="zohaib.jpg"
+                        alt="Profile Picture Placeholder" onerror="this.src='https://placehold.co/160x160/312e81/ffffff?text=P'">
+                    <!-- Online Status Dot -->
+                    <span class="absolute bottom-0 right-0 block h-6 w-6 rounded-full ring-4 ring-primary-dark bg-green-400"></span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">
+                    Hi, I'm <span class="text-accent hover:text-indigo-400 transition-colors">Zohaib Hussain</span>
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto">
+                    A Full-Stack Developer passionate about crafting elegant, scalable web solutions and bringing ideas to life with clean code.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                    <a href="#projects" class="inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-accent hover:bg-indigo-600 transition-all transform hover:scale-[1.03]">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="inline-flex justify-center items-center px-8 py-3 border-2 border-accent text-base font-medium rounded-full shadow-lg text-accent hover:bg-indigo-900/40 transition-all transform hover:scale-[1.03]">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">About Me</h2>
+            <div class="bg-secondary-dark p-8 md:p-12 rounded-xl shadow-2xl max-w-4xl mx-auto border border-gray-700/50">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <p>I started my journey in tech building simple static websites and quickly fell in love with the complexity and creativity involved in **backend architecture and scalable cloud solutions**. I specialize in the MERN stack but I'm always eager to pick up new frameworks.</p>
+                        <p>Currently, I'm focusing on full stack development using cutting edge technologies. I believe that great software is a combination of robust engineering and thoughtful user experience.</p>
+                        <p>When I'm not coding, you can find me hiking the local trails or contributing to open-source projects.</p>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-2xl font-semibold text-accent mb-4">Core Values</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-green-400">&#10003;</span> <span>Scalability-first approach</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-green-400">&#10003;</span> <span>Continuous learning and improvement</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-green-400">&#10003;</span> <span>Writing clean, testable code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">My Stack & Skills</h2>
+            <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+
+                <!-- Skill Card Template -->
+                <div class="flex flex-col items-center p-6 bg-secondary-dark rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300 border border-gray-700/50">
+                    <svg class="w-10 h-10 text-blue-500 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M2.8 16.3c1 1.7 2 3.4 3.1 5.1s2.2 3.3 3.3 5h8.9c-.8-1.7-1.7-3.4-2.5-5.1-.8-1.7-1.6-3.4-2.5-5.1h-7.8zM21.2 16.3c-1 1.7-2 3.4-3.1 5.1s-2.2 3.3-3.3 5h8.9c.8-1.7 1.7-3.4 2.5-5.1.8-1.7 1.6-3.4 2.5-5.1H21.2zM24 16.3c-1 1.7-2 3.4-3.1 5.1s-2.2 3.3-3.3 5h8.9c.8-1.7 1.7-3.4 2.5-5.1.8-1.7 1.6-3.4 2.5-5.1H24z"/></svg>
+                     <span class="text-lg font-semibold">HTML</span>
+                      <span class="text-lg font-semibold">CSS</span>
+                       <span class="text-lg font-semibold">Javascript</span>
+                        <span class="text-lg font-semibold">Tailwind</span>
+                         <span class="text-lg font-semibold">Next Js</span>
+                    <span class="text-lg font-semibold">React</span>
+                    <span class="text-sm text-gray-400">Frontend</span>
+                </div>
+
+                <div class="flex flex-col items-center p-6 bg-secondary-dark rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300 border border-gray-700/50">
+                    <svg class="w-10 h-10 text-green-500 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span class="text-lg font-semibold ">Node.js</span>
+                      <span class="text-lg font-semibold ">Express Js</span>
+                        
+                    <span class="text-sm text-gray-400">Backend</span>
+                </div>
+
+                <div class="flex flex-col items-center p-6 bg-secondary-dark rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300 border border-gray-700/50">
+                    <svg class="w-10 h-10 text-yellow-400 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span class="text-lg font-semibold ">JavaScript</span>
+                    <span class="text-sm text-gray-400">Language</span>
+                </div>
+
+                <div class="flex flex-col items-center p-6 bg-secondary-dark rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300 border border-gray-700/50">
+                    <svg class="w-10 h-10 text-sky-400 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span class="text-lg font-semibold ">MongoDB</span>
+                     <span class="text-lg font-semibold ">MySQL</span>
+                      <span class="text-lg font-semibold ">PostgreSQL</span>
+                    <span class="text-sm text-gray-400">Database</span>
+                </div>
+
+                <div class="flex flex-col items-center p-6 bg-secondary-dark rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300 border border-gray-700/50">
+                    <svg class="w-10 h-10 text-orange-500 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span class="text-lg font-semibold">AWS</span>
+                    <span class="text-sm text-gray-400">Cloud</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-secondary-dark/50">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">Featured Projects</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1 -->
+                <div class="bg-secondary-dark rounded-xl shadow-xl overflow-hidden border border-gray-700/50 hover:shadow-accent transition-shadow duration-300 transform hover:-translate-y-1">
+                    <img class="w-full h-48 object-cover"
+                        src="https://placehold.co/600x400/1F2937/a5b4fc?text=Project+1+Preview"
+                        alt="Project 1 Preview" onerror="this.src='https://placehold.co/600x400/1F2937/a5b4fc?text=Project+1+Preview'">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">E-commerce Platform</h3>
+                        <p class=" text-sm mb-4">A full-stack application featuring payment processing, user authentication, and inventory management built with React and Node.js.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-medium bg-indigo-900/50 text-indigo-300 px-3 py-1 rounded-full">React</span>
+                            <span class="text-xs font-medium bg-green-900/50 text-green-300 px-3 py-1 rounded-full">Node.js</span>
+                            <span class="text-xs font-medium bg-sky-900/50 text-sky-300 px-3 py-1 rounded-full">PostgreSQL</span>
+                        </div>
+                        <a href="#" class="text-accent hover:text-indigo-400 font-medium inline-flex items-center">
+                            View Demo &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="bg-secondary-dark rounded-xl shadow-xl overflow-hidden border border-gray-700/50 hover:shadow-accent transition-shadow duration-300 transform hover:-translate-y-1">
+                    <img class="w-full h-48 object-cover"
+                        src="https://placehold.co/600x400/1F2937/a5b4fc?text=Project+2+Preview"
+                        alt="Project 2 Preview" onerror="this.src='https://placehold.co/600x400/1F2937/a5b4fc?text=Project+2+Preview'">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold  mb-2">Real-Time Chat App</h3>
+                        <p class=" text-sm mb-4">A simple, modern messaging application demonstrating WebSocket integration for instant message delivery and state management.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-medium bg-red-900/50 text-red-300 px-3 py-1 rounded-full">Vue.js</span>
+                            <span class="text-xs font-medium bg-gray-900/50 text-gray-300 px-3 py-1 rounded-full">Socket.io</span>
+                            <span class="text-xs font-medium bg-yellow-900/50 text-yellow-300 px-3 py-1 rounded-full">Firebase</span>
+                        </div>
+                        <a href="#" class="text-accent hover:text-indigo-400 font-medium inline-flex items-center">
+                            View Demo &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="bg-secondary-dark rounded-xl shadow-xl overflow-hidden border border-gray-700/50 hover:shadow-accent transition-shadow duration-300 transform hover:-translate-y-1">
+                    <img class="w-full h-48 object-cover"
+                        src="https://placehold.co/600x400/1F2937/a5b4fc?text=Project+3+Preview"
+                        alt="Project 3 Preview" onerror="this.src='https://placehold.co/600x400/1F2937/a5b4fc?text=Project+3+Preview'">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold  mb-2">Data Visualization Dashboard</h3>
+                        <p class=" text-sm mb-4">A tool for processing and displaying complex datasets using D3.js, focused on performance and customizable chart rendering.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-medium bg-teal-900/50 text-teal-300 px-3 py-1 rounded-full">Python</span>
+                            <span class="text-xs font-medium bg-pink-900/50 text-pink-300 px-3 py-1 rounded-full">D3.js</span>
+                            <span class="text-xs font-medium bg-orange-900/50 text-orange-300 px-3 py-1 rounded-full">AWS S3</span>
+                        </div>
+                        <a href="#" class="text-accent hover:text-indigo-400 font-medium inline-flex items-center">
+                            View Demo &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">Let's Connect</h2>
+            <div class="max-w-xl mx-auto bg-secondary-dark p-8 rounded-xl shadow-2xl border border-gray-700/50">
+                <p class="text-center mb-6">I'm currently open to new opportunities. Feel free to reach out!</p>
+
+                <form class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-200 mb-1">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name"
+                            class="w-full px-4 py-2 rounded-lg bg-primary-dark border border-gray-700 focus:border-accent focus:ring focus:ring-accent/50 transition-colors placeholder:text-gray-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-200 mb-1">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com"
+                            class="w-full px-4 py-2 rounded-lg bg-primary-dark border border-gray-700 focus:border-accent focus:ring focus:ring-accent/50 transition-colors placeholder:text-gray-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-200 mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="How can I help you?"
+                            class="w-full px-4 py-2 rounded-lg bg-primary-dark border border-gray-700 focus:border-accent focus:ring focus:ring-accent/50 transition-colors placeholder:text-gray-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 mt-4 text-white bg-accent rounded-lg font-semibold hover:bg-indigo-600 transition-all shadow-lg shadow-accent/40">
+                        Send Message
+                    </button>
+                    <!-- NOTE: Form submission logic requires a backend service (not included here) -->
+                </form>
+
+                <div class="text-center mt-8 space-y-3">
+                    <p class="text-gray-400 text-sm">... or connect with me directly:</p>
+                    <div class="flex justify-center space-x-6">
+                        <!-- Placeholder Icons (SVGs recommended for final use) -->
+                        <a href="https://linkedin.com/in/yourprofile" target="_blank" class=" hover:text-blue-400 transition-colors text-xl" title="LinkedIn">
+                            [LinkedIn]
+                        </a>
+                        <a href="https://github.com/yourprofile" target="_blank" class=" hover:text-white transition-colors text-xl" title="GitHub">
+                            [GitHub]
+                        </a>
+                        <a href="mailto:youremail@example.com" class=" hover:text-red-400 transition-colors text-xl" title="Email">
+                            [Email]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-dark mt-12 py-8 border-t border-gray-700/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            <p>&copy; 2025 Alex J. Doe. All rights reserved.</p>
+            <p class="mt-1">Built with HTML & Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const toggleButton = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+
+            // --- Dark Mode / Theme Toggle Logic ---
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let isDarkMode = localStorage.getItem('theme') === 'dark' || (localStorage.getItem('theme') === null && prefersDark);
+
+            const setDarkMode = (isDark) => {
+                if (isDark) {
+                    body.classList.remove('bg-gray-100', 'text-gray-900');
+                    body.classList.add('bg-primary-dark', 'text-gray-100');
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('bg-primary-dark', 'text-gray-100');
+                    body.classList.add('bg-gray-100', 'text-gray-900');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                    localStorage.setItem('theme', 'light');
+                }
+                // Update sections for light mode look
+                document.querySelectorAll('.bg-secondary-dark').forEach(el => {
+                    el.classList.toggle('bg-gray-200', !isDark);
+                    el.classList.toggle('text-gray-900', !isDark);
+                    el.classList.toggle('border-gray-700/50', isDark);
+                    el.classList.toggle('border-gray-300', !isDark);
+                });
+                document.querySelector('#projects').classList.toggle('bg-secondary-dark/50', isDark);
+                document.querySelector('#projects').classList.toggle('bg-gray-200/50', !isDark);
+                document.querySelector('footer').classList.toggle('bg-secondary-dark', isDark);
+                document.querySelector('footer').classList.toggle('bg-gray-200', !isDark);
+            };
+
+            // Initialize theme
+            setDarkMode(isDarkMode);
+
+            // Toggle function
+            toggleButton.addEventListener('click', () => {
+                isDarkMode = !isDarkMode;
+                setDarkMode(isDarkMode);
+            });
+
+            // --- Mobile Menu Logic ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
